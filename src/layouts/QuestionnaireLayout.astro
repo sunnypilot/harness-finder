@@ -1,0 +1,105 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <header class="site-header">
+    <a href="https://www.sunnypilot.ai/" class="site-logo" target="_blank" rel="noopener noreferrer">
+      <img src="/images/logo-dark.png" alt="" class="logo-icon" />
+      <span class="logo-text">sunnypilot<sup class="tm">™</sup></span>
+    </a>
+  </header>
+
+  <main class="questionnaire-shell">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    Built by <a href="https://www.sunnypilot.ai/" target="_blank" rel="noopener noreferrer">sunnypilot</a>. Works with <a href="https://comma.ai" target="_blank" rel="noopener noreferrer">openpilot</a> and <a href="https://comma.ai/shop" target="_blank" rel="noopener noreferrer">comma devices</a>.
+  </footer>
+</BaseLayout>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: center;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    height: 48px;
+    width: 48px;
+  }
+
+  .logo-text {
+    font-family: 'Audiowide', cursive;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 0;
+  }
+
+  .tm {
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 400;
+    vertical-align: super;
+    margin-left: 2px;
+    color: var(--color-text-muted);
+  }
+
+  .questionnaire-shell {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 1;
+    min-height: 0;
+    padding: 24px 24px 48px;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 14px;
+    color: var(--color-text-hint);
+  }
+
+  .site-footer a {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .questionnaire-shell {
+      padding: 20px 16px 24px;
+    }
+
+    .site-header {
+      padding: 16px;
+    }
+
+    .logo-icon {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+    }
+  }
+</style>
