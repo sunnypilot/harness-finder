@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# Harness Finder
 
-```sh
-npm create astro@latest -- --template minimal
+Figure out which comma harness fits your Hyundai, Kia, or Genesis lane-keep camera connector.
+
+**Live site:** [harness-finder.sunnypilot.ai](https://harness-finder.sunnypilot.ai)
+
+## What it does
+
+The openpilot wiki has ~18 harness photos and expects you to eyeball which one matches. This tool walks you through it step by step instead:
+
+1. Remove the camera cover near the rearview mirror
+2. Unplug the connector
+3. Match the connector color
+4. Match the notch pattern
+5. Match the wiring layout
+6. Confirm your HDA level
+
+At the end you get a harness recommendation and a link to buy it.
+
+## Development
+
+```bash
+npm install
+npm run dev       # localhost:4321
+npm run build     # output in dist/
+npm test          # harness resolution tests
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- [Astro](https://astro.build) with React islands
+- Tailwind CSS
+- GitHub Pages
 
-Inside of your Astro project, you'll see the following folders and files:
+## Related
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- [Which harness do I need?](https://community.sunnypilot.ai/t/which-harness-do-i-need-for-my-hyundai-kia-or-genesis-vehicle/1088) — community guide this tool is based on
+- [How to flip CAN bus pairs](https://community.sunnypilot.ai/t/how-to-flip-can-bus-pairs-on-hyundai-kia-genesis-camera-harness/2276) — for harnesses that need pin swaps
+- [openpilot HKG wiki](https://github.com/commaai/openpilot/wiki/Hyundai-Kia-Genesis) — full connector reference
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## License
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT

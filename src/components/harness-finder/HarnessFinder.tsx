@@ -1,4 +1,4 @@
-import { useReducer, useMemo, useState } from 'react';
+import { useReducer, useMemo, useState, useEffect } from 'react';
 import type { State, Action, Step as StepType } from './types';
 import SelectionGrid from './SelectionGrid';
 import NavigationBar from './NavigationBar';
@@ -77,6 +77,8 @@ function canAdvance(state: State): boolean {
 
 export default function HarnessFinder() {
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [state.currentStep]);
 
   return (
     <div className="harness-finder">
