@@ -440,6 +440,7 @@ function StepHDA({ state, dispatch }: StepProps) {
         <ul className="details-list">
           <li><strong>Car settings:</strong> Setup &gt; Driver Assistance &gt; Driving Convenience — if "Lane Change Assist" is listed, you have it</li>
           <li><strong>Window sticker:</strong> look for "HDA II"</li>
+          <li><strong>Sold without HDA2 outside the US?</strong> Some of these cars are still wired like HDA2 cars. If the recommended harness fits but sunnypilot shows a relay malfunction, share a route on the <a href="https://community.sunnypilot.ai/c/vehicle-talk/hyundai-kia-genesis/11" target="_blank" rel="noopener noreferrer">sunnypilot community</a> before buying another harness</li>
           <li>Still unsure? Ask the <a href="https://community.sunnypilot.ai/c/vehicle-talk/hyundai-kia-genesis/11" target="_blank" rel="noopener noreferrer">sunnypilot community</a> with your model, year, and trim</li>
         </ul>
       </details>
