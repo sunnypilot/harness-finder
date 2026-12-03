@@ -577,7 +577,7 @@ function StepResult({ state, dispatch }: StepProps) {
       </p>
 
       <div className="result-cta">
-        <p className="referral-tag">Referral link</p>
+        <p className="referral-tag">Referral link · comma four only</p>
         <a
           href={`https://comma.ai/shop/comma-four?ref=SUNNYPILOT&harness=${encodeURIComponent(`Hyundai ${buyLetter}`)}`}
           target="_blank"
@@ -587,7 +587,7 @@ function StepResult({ state, dispatch }: StepProps) {
           Get comma four, Hyundai {buyLetter} harness included
         </a>
         <p className="referral-mission">
-          sunnypilot earns a referral reward from comma on this order. It goes to GPUs and RAM to train our own driving models.
+          sunnypilot earns a referral reward from comma when you buy a comma four here. It goes to GPUs and RAM to train our own driving models.
         </p>
         <p className="referral-alt">
           Already have a comma device?{' '}
@@ -598,6 +598,7 @@ function StepResult({ state, dispatch }: StepProps) {
           >
             Buy the Hyundai {buyLetter} harness only
           </a>
+          {' '}(no referral)
         </p>
         <p className="referral-disclosure">
           New comma customers only. Trading in a device?{' '}
