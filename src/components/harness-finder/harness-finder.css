@@ -780,6 +780,38 @@
   opacity: 0.9;
 }
 
+.referral-note {
+  max-width: 480px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.referral-note p {
+  margin: 0 0 8px;
+}
+
+.referral-note a {
+  color: var(--color-accent);
+  text-underline-offset: 2px;
+}
+
+.referral-note .referral-mission {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: var(--radius-option);
+  margin-bottom: 12px;
+}
+
+.referral-disclosure {
+  font-size: 13px;
+  color: var(--color-text-hint);
+}
+
 .result-restart {
   background: none;
   border: 1.5px solid var(--color-border);
