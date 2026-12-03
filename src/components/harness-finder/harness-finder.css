@@ -790,6 +790,15 @@
   text-align: center;
 }
 
+.result-cta .referral-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-hint);
+  margin-bottom: -6px;
+}
+
 .result-cta .result-buy-link {
   justify-content: center;
 }
