@@ -489,6 +489,7 @@ function StepResult({ state, dispatch }: StepProps) {
   const substitute = isFlip
     ? group.connectors.find((c) => c.letter === connector.substituteFor)
     : null;
+  const buyLetter = isFlip && substitute ? substitute.letter : connector.letter;
 
   return (
     <div className="step-content">
@@ -576,12 +577,12 @@ function StepResult({ state, dispatch }: StepProps) {
 
       <div className="result-actions">
         <a
-          href={`https://comma.ai/shop/car-harness?harness=Hyundai+${isFlip && substitute ? substitute.letter : connector.letter}`}
+          href={`https://comma.ai/shop/comma-four?ref=SUNNYPILOT&harness=${encodeURIComponent(`Hyundai ${buyLetter}`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="result-buy-link"
         >
-          Buy Hyundai {isFlip && substitute ? substitute.letter : connector.letter} harness
+          Get comma four, Hyundai {buyLetter} harness included
         </a>
         <button
           className="result-restart"
@@ -590,6 +591,25 @@ function StepResult({ state, dispatch }: StepProps) {
         >
           Start over
         </button>
+      </div>
+
+      <div className="referral-note">
+        <p className="referral-mission">
+          Buying through our link helps sunnypilot buy the GPUs and RAM to train our own driving models.
+        </p>
+        <p>
+          Already have a comma device?{' '}
+          <a
+            href={`https://comma.ai/shop/car-harness?harness=Hyundai+${buyLetter}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buy the Hyundai {buyLetter} harness only
+          </a>
+        </p>
+        <p className="referral-disclosure">
+          sunnypilot earns a referral reward from comma on comma four orders through this link. New comma customers only; it doesn't combine with trade-in credit.
+        </p>
       </div>
     </div>
   );
