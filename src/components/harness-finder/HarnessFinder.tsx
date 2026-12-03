@@ -576,7 +576,7 @@ function StepResult({ state, dispatch }: StepProps) {
         This recommendation is based on your selections and may not account for all vehicle variants. Verify against your physical connector before buying.
       </p>
 
-      <div className="result-actions">
+      <div className="result-cta">
         <a
           href={`https://comma.ai/shop/comma-four?ref=SUNNYPILOT&harness=${encodeURIComponent(`Hyundai ${buyLetter}`)}`}
           target="_blank"
@@ -585,20 +585,10 @@ function StepResult({ state, dispatch }: StepProps) {
         >
           Get comma four, Hyundai {buyLetter} harness included
         </a>
-        <button
-          className="result-restart"
-          onClick={() => dispatch({ type: 'RESET' })}
-          type="button"
-        >
-          Start over
-        </button>
-      </div>
-
-      <div className="referral-note">
         <p className="referral-mission">
           Buying through our link helps sunnypilot buy the GPUs and RAM to train our own driving models.
         </p>
-        <p>
+        <p className="referral-alt">
           Already have a comma device?{' '}
           <a
             href={`https://comma.ai/shop/car-harness?harness=Hyundai+${buyLetter}`}
@@ -611,6 +601,13 @@ function StepResult({ state, dispatch }: StepProps) {
         <p className="referral-disclosure">
           sunnypilot earns a referral reward from comma on comma four orders through this link. New comma customers only; it doesn't combine with trade-in credit.
         </p>
+        <button
+          className="result-restart"
+          onClick={() => dispatch({ type: 'RESET' })}
+          type="button"
+        >
+          Start over
+        </button>
       </div>
     </div>
   );
