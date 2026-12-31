@@ -2,7 +2,7 @@
   "groups": [
     {
       "id": 1,
-      "notchDescription": "Notches at top-right and bottom-right",
+      "notchDescription": "Two narrow outer notches",
       "colors": [
         "blue"
       ],
@@ -13,7 +13,7 @@
           "hda2": false,
           "color": "blue",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-right",
             "bottom-right"
@@ -24,27 +24,30 @@
         },
         {
           "letter": "S",
+          "pairedWith": "M",
+          "canSwapPairs": true,
           "hda2": true,
           "color": "blue",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-right",
             "bottom-right"
           ],
           "exists": false,
           "substituteFor": "M",
-          "flipGuideUrl": "https://community.sunnypilot.ai/t/how-to-flip-can-bus-pairs-on-hyundai-kia-genesis-camera-harness/2276",
           "notes": "Does not exist yet. Buy Hyundai M and flip the CAN bus pairs.",
           "wiringDiagramUrl": null
         }
-      ]
+      ],
+      "housing": "compact-blue"
     },
     {
       "id": 2,
-      "notchDescription": "Notches at bottom-left and bottom-right",
+      "notchDescription": "Two wide outer notches",
       "colors": [
-        "black"
+        "black",
+        "red"
       ],
       "hdaDependent": true,
       "connectors": [
@@ -53,7 +56,7 @@
           "hda2": false,
           "color": "black",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "bottom-left",
             "bottom-right"
@@ -64,10 +67,12 @@
         },
         {
           "letter": "R",
+          "pairedWith": "A",
+          "canSwapPairs": true,
           "hda2": true,
           "color": "black",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "bottom-left",
             "bottom-right"
@@ -81,36 +86,38 @@
           "hda2": false,
           "color": "black",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "bottom-left",
             "bottom-right"
           ],
           "exists": true,
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_N_Harness.pdf",
-          "notes": "Different wiring from A"
+          "notes": null
         },
         {
           "letter": "T",
+          "pairedWith": "N",
+          "canSwapPairs": true,
           "hda2": true,
           "color": "black",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "bottom-left",
             "bottom-right"
           ],
           "exists": false,
           "substituteFor": "N",
-          "flipGuideUrl": "https://community.sunnypilot.ai/t/how-to-flip-can-bus-pairs-on-hyundai-kia-genesis-camera-harness/2276",
           "notes": "Does not exist yet. Buy Hyundai N and flip the CAN bus pairs.",
           "wiringDiagramUrl": null
         }
-      ]
+      ],
+      "housing": "compact-black"
     },
     {
       "id": 3,
-      "notchDescription": "Notches at top-left and bottom-right",
+      "notchDescription": "Wide notch on the left, narrow on the right",
       "colors": [
         "white"
       ],
@@ -121,7 +128,7 @@
           "hda2": false,
           "color": "white",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-left",
             "bottom-right"
@@ -132,10 +139,12 @@
         },
         {
           "letter": "Q",
+          "pairedWith": "K",
+          "canSwapPairs": true,
           "hda2": true,
           "color": "white",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-left",
             "bottom-right"
@@ -149,20 +158,21 @@
           "hda2": false,
           "color": "white",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-left",
             "bottom-right"
           ],
           "exists": true,
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_O_Harness.pdf",
-          "notes": "Different wiring from K"
+          "notes": null
         }
-      ]
+      ],
+      "housing": "compact-white"
     },
     {
       "id": 4,
-      "notchDescription": "Notches at top-left and top-right",
+      "notchDescription": "Narrow notch on the left, wide on the right",
       "colors": [
         "gray"
       ],
@@ -173,7 +183,7 @@
           "hda2": false,
           "color": "gray",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-left",
             "top-right"
@@ -184,10 +194,12 @@
         },
         {
           "letter": "P",
+          "pairedWith": "L",
+          "canSwapPairs": true,
           "hda2": true,
           "color": "gray",
           "pinRows": 2,
-          "pinCols": 8,
+          "pinCols": 6,
           "notchPositions": [
             "top-left",
             "top-right"
@@ -196,11 +208,12 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_P_Harness.pdf",
           "notes": null
         }
-      ]
+      ],
+      "housing": "compact-gray"
     },
     {
       "id": 5,
-      "notchDescription": "Wide notches on both sides",
+      "notchDescription": "Both tabs set in from the edges",
       "colors": [
         "white"
       ],
@@ -234,11 +247,12 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_C_Harness.pdf",
           "notes": null
         }
-      ]
+      ],
+      "housing": "wide-white"
     },
     {
       "id": 6,
-      "notchDescription": "Wide housing, notches on both sides",
+      "notchDescription": "Tabs at both outer edges",
       "colors": [
         "black"
       ],
@@ -272,11 +286,12 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_F_Harness.pdf",
           "notes": null
         }
-      ]
+      ],
+      "housing": "wide-black"
     },
     {
       "id": 7,
-      "notchDescription": "Gray housing, notches on both sides",
+      "notchDescription": "Left tab at the edge, right tab inset",
       "colors": [
         "gray"
       ],
@@ -310,11 +325,12 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_D_Harness.pdf",
           "notes": null
         }
-      ]
+      ],
+      "housing": "wide-gray"
     },
     {
       "id": 8,
-      "notchDescription": "Tall housing, notches on both sides",
+      "notchDescription": "Left tab inset, right tab at the edge",
       "colors": [
         "blue"
       ],
@@ -348,11 +364,12 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_H_Harness.pdf",
           "notes": null
         }
-      ]
+      ],
+      "housing": "wide-blue"
     },
     {
       "id": 9,
-      "notchDescription": "Single row, Toyota-style housing",
+      "notchDescription": "Stepped top with no raised tabs",
       "colors": [
         "white"
       ],
@@ -362,8 +379,8 @@
           "letter": "J",
           "hda2": null,
           "color": "white",
-          "pinRows": 1,
-          "pinCols": 8,
+          "pinRows": 2,
+          "pinCols": 6,
           "notchPositions": [
             "none"
           ],
@@ -371,7 +388,8 @@
           "wiringDiagramUrl": "https://github.com/commaai/hardware/blob/master/harness/v3/Hyundai_J_Harness.pdf",
           "notes": "Same connector housing as Toyota harness but DIFFERENT wiring. Do not use a Toyota harness."
         }
-      ]
+      ],
+      "housing": "stepped-white"
     }
   ]
 }

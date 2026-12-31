@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --color-bg: #F5F5F7;
   --color-card: #FFFFFF;
   --color-text: #111827;
@@ -11,7 +12,6 @@
   --color-accent: #594AE2;
   --color-accent-light: #EEECFB;
   --color-warning-bg: #FFF7ED;
-  --color-warning-border: #F59E0B;
 
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 

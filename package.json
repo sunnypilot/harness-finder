@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node test/resolveHarness.test.mjs"
+    "refresh:vehicles": "node --experimental-strip-types scripts/refresh-vehicles.mjs",
+    "test": "node --experimental-strip-types test/resolveHarness.test.mjs && node --experimental-strip-types test/vehicles.test.mjs",
+    "test:guide": "npm run build && node test/connectorGuide.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.2",
@@ -20,6 +22,11 @@
     "astro": "^7.1.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1"
   }
 }

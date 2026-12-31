@@ -6,13 +6,10 @@
 
 /* === Breadcrumb stepper === */
 .breadcrumb-stepper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  padding: 24px 48px;
+  padding: 24px 16px;
   border-bottom: 1px solid var(--color-border);
-  flex-wrap: wrap;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .breadcrumb-mobile {
@@ -20,10 +17,6 @@
   font-size: 15px;
   font-weight: 500;
   color: var(--color-text-muted);
-}
-
-.breadcrumb-desktop {
-  display: contents;
 }
 
 @media (max-width: 640px) {
@@ -81,6 +74,13 @@
   font-size: 15px;
 }
 
+/* Keep all seven steps on one line on a tablet. */
+@media (max-width: 800px) {
+  .breadcrumb-sep {
+    margin: 0 4px;
+  }
+}
+
 /* === Content card === */
 .hf-content {
   background: var(--color-card);
@@ -90,6 +90,11 @@
 
 .hf-content-inner {
   padding: 60px 56px;
+}
+
+/* Each step moves focus to its heading, which isn't a control. */
+.hf-content-inner :is(h2, [role="region"]):focus {
+  outline: none;
 }
 
 @media (max-width: 640px) {
@@ -110,6 +115,8 @@
   margin: 0 0 12px;
   text-align: center;
   letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .step-subtitle {
@@ -120,10 +127,7 @@
   margin: 0 auto 16px;
   text-align: center;
   max-width: 560px;
-}
-
-.step-subtitle + .step-hint {
-  margin-top: -8px;
+  text-wrap: balance;
 }
 
 .step-hint {
@@ -131,30 +135,52 @@
   color: var(--color-text-muted);
   text-align: center;
   margin: 0 0 16px;
+  text-wrap: balance;
 }
 
-.step-info-note {
+/* A second sentence that starts on its own line. */
+.step-hint > span {
+  display: block;
+}
+
+/* Subheadings. A search verdict is an h3 with .step-heading, and takes this size. */
+.harness-finder h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+/* Secondary actions under a step, as text links side by side. */
+.guide-links {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0 auto 16px;
+}
+
+.guide-link {
+  padding: 10px 4px;
   font-size: 15px;
   font-weight: 500;
   color: var(--color-accent);
   text-align: center;
-  margin: 4px 0 16px;
+  text-wrap: balance;
+  cursor: pointer;
 }
 
-.step-info-note::before {
-  content: '';
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--color-accent);
-  border-radius: 50%;
-  vertical-align: middle;
-  margin-right: 8px;
-  position: relative;
-  top: -1px;
-  background:
-    linear-gradient(var(--color-accent), var(--color-accent)) no-repeat center 3px / 2px 8px,
-    linear-gradient(var(--color-accent), var(--color-accent)) no-repeat center 1px / 2px 2px;
+.guide-link:hover {
+  text-decoration: underline;
+}
+
+/* "Ask the community", with an arrow because it leaves the site. */
+.community-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* === Welcome page === */
@@ -275,29 +301,18 @@
   flex-shrink: 0;
 }
 
-/* === Result disclaimer === */
-.result-disclaimer {
-  font-size: 14px;
-  color: var(--color-text-hint);
-  text-align: center;
-  margin: 0 auto 16px;
-  max-width: 480px;
-  line-height: 1.5;
-}
-
-/* === Instructional step images (steps 1-2) === */
-.instructional-card {
-  margin-bottom: 8px;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
+/* === Camera cover photos (step 1) === */
 .instructional-images {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+@media (min-width: 817px) {
+  .instructional-images {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .instructional-images img {
@@ -306,43 +321,393 @@
   display: block;
 }
 
-.instructional-images img.zoomable {
+.instructional-images .zoomable {
+  display: block;
+  border-radius: 8px;
   cursor: zoom-in;
+}
+
+.instructional-images figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .lightbox-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   background: rgba(0, 0, 0, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: zoom-out;
-  padding: 24px;
+  padding: 24px 0;
+}
+
+.lightbox-overlay button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  border-radius: 50%;
+  background: #1a2130;
+  color: white;
+  cursor: pointer;
 }
 
 .lightbox-image {
-  max-width: 90vw;
+  width: min(100%, 960px);
   max-height: 90vh;
   border-radius: 8px;
   object-fit: contain;
 }
 
+/* Markers are placed in percent of the photo, so it can't be letterboxed. Fit it by width alone. */
+.lightbox-image.marked-photo {
+  width: min(100%, 960px, 116vh);
+  max-height: none;
+}
+
+/* === Installed camera photos (step 2) === */
+.lkas-reference {
+  display: block;
+  width: 158px;
+  height: 80px;
+  object-fit: cover;
+  margin: 0 auto 16px;
+}
+
+.installed-camera {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+.installed-camera + .step-hint {
+  max-width: 660px;
+  margin: 0 auto 20px;
+}
+
+.installed-camera + .step-hint a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.camera-photo {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.camera-photo:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.marked-photo {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+}
+
+.camera-photo .marked-photo {
+  border-radius: inherit;
+}
+
+.marked-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: inherit;
+  background: var(--color-border);
+}
+
+/* Markers and name tags scale with the photo (cqi), from a small phone to the enlarged view. */
+.photo-marker {
+  position: absolute;
+  border: clamp(2px, .55cqi, 4px) solid white;
+  border-radius: clamp(5px, 1.4cqi, 12px);
+  box-shadow: 0 0 0 clamp(2px, .4cqi, 3px) var(--color-accent), 0 2px 14px 3px rgb(0 0 0 / 45%);
+}
+
+.photo-marker > span,
+.camera-tag {
+  position: absolute;
+  white-space: nowrap;
+  font-size: clamp(11px, 2.9cqi, 17px);
+  font-weight: 600;
+  line-height: 1.3;
+  padding: .28em .6em;
+  border-radius: .45em;
+}
+
+.camera-tag {
+  translate: -50% -50%;
+  color: var(--color-text);
+  background: rgb(255 255 255 / 88%);
+}
+
+/* A marker's label sits on one side of its box, joined to it by a short line. */
+.photo-marker > span {
+  --gap: clamp(8px, 2.4cqi, 18px);
+  color: white;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px white, 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+.photo-marker > span::before {
+  content: '';
+  position: absolute;
+  background: white;
+}
+
+.photo-marker:is(.left, .right) > span { top: 50%; translate: 0 -50%; }
+.photo-marker:is(.left, .right) > span::before { top: calc(50% - 1px); width: var(--gap); height: 2px; }
+.photo-marker.right > span { left: calc(100% + var(--gap)); }
+.photo-marker.right > span::before { right: 100%; }
+.photo-marker.left > span { right: calc(100% + var(--gap)); }
+.photo-marker.left > span::before { left: 100%; }
+
+.photo-marker:is(.top, .bottom) > span { left: 50%; translate: -50% 0; }
+.photo-marker:is(.top, .bottom) > span::before { left: calc(50% - 1px); width: 2px; height: var(--gap); }
+.photo-marker.bottom > span { top: calc(100% + var(--gap)); }
+.photo-marker.bottom > span::before { bottom: 100%; }
+.photo-marker.top > span { bottom: calc(100% + var(--gap)); }
+.photo-marker.top > span::before { top: 100%; }
+
+.installed-camera figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.installed-camera figcaption strong {
+  display: block;
+  font-weight: 600;
+}
+
+.installed-camera figcaption a {
+  color: var(--color-text-hint);
+  font-size: 13px;
+}
+
+.installed-camera figcaption a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.installed-camera figcaption button {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* The other cars, as thumbnails in a collapsible section. */
+.installed-camera .camera-cars {
+  margin: 0;
+}
+
+.installed-camera .camera-cars > p {
+  margin-bottom: 12px;
+}
+
+.camera-cars > div {
+  --columns: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+}
+
+@media (max-width: 640px) {
+  .camera-cars > div {
+    --columns: 3;
+  }
+}
+
+.camera-cars button {
+  width: calc((100% + 8px) / var(--columns) - 8px);
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.camera-cars img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  outline: 1px solid rgb(17 24 39 / 12%);
+  outline-offset: -1px;
+}
+
+@media (hover: hover) {
+  .camera-cars button:hover {
+    color: var(--color-text);
+  }
+
+  .camera-cars button:not([aria-checked="true"]):hover img {
+    outline: 2px solid var(--color-text-hint);
+  }
+}
+
+.camera-cars button[aria-checked="true"] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.camera-cars button[aria-checked="true"] img {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.camera-cars button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* === Wrong plug (step 2, after picking a lookalike) === */
+.wrong-plug-icon {
+  display: inline-block;
+  vertical-align: -0.16em;
+  width: 1.08em;
+  height: 1.08em;
+  margin-right: .28em;
+  color: #d43143;
+}
+
+.plug-correction {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  grid-template-areas: "plug unit" "hint unit" "retry unit";
+  align-items: center;
+  gap: 10px 20px;
+  max-width: 560px;
+  margin: 16px auto 24px;
+}
+
+.plug-clue {
+  grid-area: plug;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.plug-clue .housing {
+  width: 74px;
+}
+
+.plug-correction .step-subtitle {
+  grid-area: hint;
+  margin: 0;
+}
+
+.plug-retry {
+  grid-area: retry;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-inline: auto;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-button);
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plug-retry:hover {
+  text-decoration: underline;
+}
+
+.plug-retry:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The G80 photo, with a red X on the device that plug belongs to. */
+.wrong-unit {
+  grid-area: unit;
+  position: relative;
+}
+
+.wrong-unit img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.wrong-unit svg {
+  position: absolute;
+  width: 19%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1px 2px #0006);
+}
+
+@media (max-width: 600px) {
+  .plug-correction {
+    grid-template-columns: 1fr 1.4fr;
+    grid-template-areas: "plug unit" "hint hint" "retry retry";
+    gap: 14px 8px;
+  }
+
+  .plug-clue {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
 
 /* === Color selector (step 3) === */
 .color-selector {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
+  max-width: 680px;
+  margin: 24px auto 0;
 }
 
 .color-chip {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 16px 28px;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
   background: var(--color-card);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-option);
@@ -374,25 +739,119 @@
   outline-offset: 2px;
 }
 
-.color-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
+.color-unsure {
+  display: block;
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
 }
 
-.color-white { background: #FFFFFF; }
-.color-black { background: #2C2320; }
-.color-blue { background: #4A7FB5; }
-.color-gray { background: #A0A0A0; }
-.color-other { background: linear-gradient(135deg, #DDD 50%, #AAA 50%); }
+/* A fixed render of a plug. */
+.housing {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 12%));
+}
+
+.color-chip .housing {
+  height: 92px;
+}
+
+/* The mirror, rain sensor and defog plugs, for an owner holding the wrong one. */
+.nearby {
+  max-width: 680px;
+  margin: 24px auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.nearby-grid {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.nearby-grid .connector-option {
+  flex: 0 1 33.333%;
+  min-width: 0;
+  gap: 2px;
+  padding: 14px 6px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.nearby-grid strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.nearby-grid span {
+  text-wrap: balance;
+}
+
+.nearby-grid .housing {
+  height: 80px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .color-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .color-chip {
+    padding: 10px 6px;
+    gap: 6px;
+  }
+
+  .color-chip .housing {
+    height: 72px;
+  }
+
+  /* Fills the last cell. The dot becomes a line break. */
+  .color-unsure {
+    display: flex;
+    grid-column: auto;
+    gap: 1px;
+  }
+
+  .color-unsure span {
+    height: 0;
+    overflow: hidden;
+  }
+
+  .nearby-grid {
+    gap: 6px;
+    margin-inline: -8px;
+  }
+
+  .nearby-grid .connector-option {
+    padding: 10px 3px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .nearby-grid strong {
+    font-size: clamp(13px, 4vw, 14px);
+  }
+
+  .nearby-grid .housing {
+    height: 59px;
+  }
+}
 
 /* === Selection grid === */
 .selection-grid {
   display: grid;
   gap: 16px;
   max-width: 720px;
-  margin: 0 auto;
+  margin: 26px auto 0;
 }
 
 .selection-grid.cols-2 {
@@ -409,8 +868,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 32px 24px;
+  gap: 5px;
+  padding: 22px 12px;
   min-height: 120px;
   background: var(--color-card);
   border: 1.5px solid var(--color-border);
@@ -443,7 +902,7 @@
 
 
 .selection-card-label {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--color-text);
 }
@@ -452,6 +911,7 @@
   font-size: 14px;
   color: var(--color-text-muted);
   line-height: 1.4;
+  text-wrap: balance;
 }
 
 .selection-check {
@@ -502,6 +962,7 @@
   font-size: 15px;
   color: var(--color-text-muted);
   line-height: 1.6;
+  text-wrap: balance;
 }
 
 .details-list {
@@ -569,25 +1030,584 @@
   outline-offset: 2px;
 }
 
-.connector-option-none {
-  font-size: 16px;
-  color: var(--color-text-muted);
-  justify-content: center;
-  min-height: 60px;
-}
-
-.connector-diagram {
-  max-width: 100%;
-  height: auto;
-  border-radius: 4px;
-  display: block;
-  margin: 0 auto;
-}
-
 .connector-option-desc {
   font-size: 15px;
   color: var(--color-text-muted);
   line-height: 1.4;
+}
+
+/* === Plug views (steps 4, 5 and the result) === */
+/* Switches every plug on the step between its two sides and the flat diagrams. */
+.view-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+}
+
+.view-switch button {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.view-switch button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #1619351c;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.view-switch button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* A 3D plug that turns when dragged. Vertical swipes still scroll the page. */
+.plug-viewer {
+  display: block;
+  width: min(100%, 390px);
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plug-viewer:active {
+  cursor: grabbing;
+}
+
+.plug-viewer canvas {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 7px 6px rgb(25 25 24 / 19%));
+}
+
+.plug-viewer.plug-loading {
+  cursor: default;
+  touch-action: auto;
+}
+
+/* Reserves the model's space. The text only appears if loading takes a moment. */
+.plug-loading > span {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  animation: plug-loading 0s 350ms backwards;
+}
+
+@keyframes plug-loading {
+  from { visibility: hidden; }
+}
+
+/* Outlines keep the reference colors in forced-colors mode. */
+.notch-diagram,
+.wire-diagram {
+  display: block;
+  height: auto;
+  forced-color-adjust: none;
+}
+
+@media (max-width: 640px) {
+  .view-switch {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .view-switch button {
+    flex: 1;
+    padding: 9px 1px;
+    font-size: 13px;
+  }
+}
+
+/* === Notch patterns (step 4) === */
+.notch-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 780px;
+  margin: 20px auto 16px;
+}
+
+.notch-toolbar:has(.guide-link) {
+  justify-content: space-between;
+}
+
+.notch-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  max-width: 780px;
+}
+
+/* The lookalikes share the grid but aren't answers, so they sit outside the radio group. */
+.notch-grid > [role="radiogroup"] {
+  display: contents;
+}
+
+.notch-grid .connector-option {
+  gap: 10px;
+  padding: 12px 12px 16px;
+  border-width: 2px;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.notch-grid strong {
+  display: block;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.notch-grid .connector-option-desc {
+  display: block;
+  margin-top: 2px;
+}
+
+.notch-step .guide-links {
+  margin-top: 16px;
+}
+
+/* The plug beside an outline of its plug side. */
+.notch-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.notch-comparison .plug-viewer,
+.notch-still {
+  width: min(100%, 182px);
+}
+
+.notch-comparison .plug-viewer canvas {
+  filter: drop-shadow(0 3px 3px rgb(25 25 24 / 16%));
+}
+
+.notch-comparison .housing {
+  aspect-ratio: 448 / 364;
+}
+
+.notch-reference {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  align-self: stretch;
+  width: 100%;
+}
+
+.notch-reference > span {
+  display: block;
+  height: 22px;
+  padding-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Draw each outline and fixed render as wide as its 3D model. Their own margins differ. */
+.notch-comparison[data-family="compact"] { --face-scale: .79; }
+.notch-comparison[data-family="stepped"] { --face-scale: .80; }
+.notch-comparison[data-family="mirror"] { --face-scale: .65; --outline-scale: .85; }
+.notch-comparison[data-family="rain"] { --face-scale: .56; --outline-scale: .62; }
+.notch-comparison[data-family="defog"] { --face-scale: .78; --outline-scale: .80; }
+
+.notch-still .housing {
+  scale: var(--face-scale, 1);
+}
+
+.notch-diagram {
+  width: min(96%, 165px);
+  scale: var(--outline-scale, var(--face-scale, 1));
+}
+
+/* The Diagrams view shows the outline alone, larger. */
+.notch-grid.flat .notch-comparison {
+  grid-template-columns: 1fr;
+}
+
+.notch-grid.flat .notch-diagram {
+  width: min(100%, 265px);
+}
+
+@media (max-width: 640px) {
+  .notch-step {
+    margin-inline: -10px;
+  }
+
+  .notch-toolbar {
+    margin: 16px auto 12px;
+  }
+
+  .notch-toolbar:has(.guide-link) {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .notch-grid .connector-option {
+    padding-inline: 8px;
+  }
+}
+
+/* === Wire patterns (step 5 and the result) === */
+.wire-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px auto 18px;
+}
+
+.wire-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.wire-key > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wire-key > span::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #16191e;
+  background: white;
+  forced-color-adjust: none;
+}
+
+.wire-key .populated::before {
+  background: #00ff00;
+}
+
+.wire-key .optional::before {
+  background: #c7ffc7 url('./optional.svg?inline') center / contain no-repeat;
+}
+
+/* The 3D plug, or its fixed render when WebGL isn't available. */
+.wire-stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+.wire-stage img {
+  display: block;
+  width: min(91%, 350px);
+  margin: 1.5% 0;
+  filter: drop-shadow(0 9px 7px #19191838);
+}
+
+.wire-stage.wide img {
+  width: min(95%, 375px);
+  margin: -3% 0;
+}
+
+/* The Diagrams view: outlines of the wire side and the plug side. */
+.diagram-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 4vw, 36px);
+  width: min(100%, 540px);
+  margin-inline: auto;
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.diagram-pair.wide {
+  width: 100%;
+  max-width: 680px;
+}
+
+.diagram-pair.stepped {
+  max-width: 460px;
+}
+
+.wire-diagram {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.wire-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.wire-count strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* Several patterns: each card is a plug above a checkbox row with its wire count. */
+.wire-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+
+.wire-grid.flat .wire-option {
+  grid-column: 1 / -1;
+}
+
+.wire-grid .wire-option {
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+  border-width: 2px;
+  text-align: left;
+}
+
+.wire-option .wire-count {
+  position: relative;
+  flex: 1;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 18px 14px 54px;
+}
+
+.wire-option .wire-count::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border: 2px solid #bac1d0;
+  border-radius: 5px;
+}
+
+.wire-option.selected .wire-count {
+  background: var(--color-accent-light);
+}
+
+.wire-option.selected .wire-count::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.wire-option.selected .wire-count::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 29px;
+  width: 7px;
+  height: 12px;
+  transform: translate(-50%, -60%) rotate(45deg);
+  border: solid white;
+  border-width: 0 2px 2px 0;
+}
+
+.wire-option.selected strong {
+  color: var(--color-accent);
+}
+
+/* One pattern: nothing to choose, so it is shown for confirmation. */
+.wire-confirm {
+  padding: 8px 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-option);
+  text-align: center;
+}
+
+.wire-confirm .diagram-pair {
+  display: inline-grid;
+}
+
+.wiring-step:has(.wire-confirm) + .nav-bar {
+  margin-top: 12px;
+}
+
+.wire-hint {
+  margin: 16px auto 0;
+}
+
+/* Break between the sentences, not inside one. */
+.wire-hint > span {
+  display: inline-block;
+}
+
+/* Ways out of a step that doesn't fit: redo an answer, or ask on the forum. */
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 18px auto 0;
+}
+
+.wire-hint + .help-actions {
+  margin-top: 14px;
+}
+
+/* On a result, the wiring card or pin swap video follows. */
+:is(.hda-comparison, .vehicle-check) .help-actions {
+  margin-bottom: 16px;
+}
+
+.help-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.help-actions button {
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+.help-actions button:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.help-actions a {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.help-actions a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.help-actions:empty {
+  display: none;
+}
+
+.help-actions :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 840px) {
+  .wire-toolbar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .wiring-step {
+    margin-inline: -10px;
+  }
+
+  .wire-toolbar {
+    flex-direction: column;
+    margin: 16px auto;
+  }
+
+  .wire-key {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .wire-key > span {
+    gap: 5px;
+  }
+
+  .wire-stage img {
+    width: min(82%, 270px);
+  }
+
+  .wire-stage.wide img {
+    width: min(94%, 320px);
+  }
+
+  .diagram-pair {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .wire-diagram {
+    margin-top: 6px;
+  }
+
+  .wire-count strong {
+    font-size: 16px;
+  }
+
+  .wire-option .wire-count {
+    padding: 10px 8px 10px 44px;
+    font-size: 13px;
+  }
+
+  .wire-option .wire-count::before {
+    left: 12px;
+  }
+
+  .wire-option.selected .wire-count::after {
+    left: 23px;
+  }
+}
+
+@media (max-width: 520px) {
+  .help-actions {
+    flex-direction: column;
+  }
+
+  .help-actions button {
+    width: min(100%, 320px);
+  }
+
+  .help-actions button + button {
+    margin-top: 4px;
+  }
+}
+
+/* The wide plug has eight slots across, so its two outlines stack on a phone. */
+@media (max-width: 480px) {
+  .diagram-pair.wide {
+    grid-template-columns: 1fr;
+    max-width: 292px;
+  }
+}
+
+@media (forced-colors: active) {
+  .harness-finder [role="radio"][aria-checked="true"] {
+    border-color: Highlight;
+    border-style: dashed;
+  }
+
+  .view-switch button[aria-pressed="true"] {
+    text-decoration: underline;
+  }
 }
 
 /* === Navigation bar === */
@@ -654,18 +1674,40 @@
   outline-offset: 2px;
 }
 
-
-/* === Result heading === */
-.result-label {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin: 0 0 4px;
+/* === HDA question (step 6) === */
+.hda-help {
+  max-width: 580px;
+  margin: 24px auto 0;
 }
 
+.harness-finder .hda-help h3 {
+  font-size: 16px;
+}
+
+.hda-help .details-list {
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .hda-help {
+    margin-top: 18px;
+  }
+
+  .hda-help .details-list {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .hda-step + .nav-bar {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
+
+/* === Result heading === */
 .result-harness-name {
-  font-size: 36px;
+  font-size: min(36px, 10vw);
   font-weight: 700;
   color: var(--color-accent);
   text-align: center;
@@ -673,34 +1715,390 @@
   letter-spacing: -0.02em;
 }
 
-/* === Flip notice (amber) === */
-.flip-notice {
-  background: var(--color-warning-bg);
-  border: 1px solid var(--color-warning-border);
-  border-radius: var(--radius-option);
-  padding: 20px 24px;
-  margin-bottom: 24px;
+/* Hints on a result wrap at the same width as a subtitle. */
+.result-harness-name + .step-hint,
+.search-advice > .step-hint,
+.vehicle-check .step-hint {
+  max-width: 560px;
+  margin-inline: auto;
 }
 
-.flip-notice-title {
-  font-size: 16px;
+/* === Car search (result) === */
+/* The “Not sure” result compares two harnesses. A confirmed result checks a car against one. */
+.hda-comparison {
+  max-width: 740px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.vehicle-check {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.vehicle-label {
+  display: block;
+  max-width: 480px;
+  margin: 0 auto 7px;
+  text-align: left;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--color-text);
-  margin: 0 0 4px;
 }
 
-.flip-notice-body {
+.vehicle-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  padding-left: 15px;
+  color: var(--color-text-hint);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-option);
+}
+
+.vehicle-check .vehicle-search {
+  margin-bottom: 18px;
+}
+
+.vehicle-search:focus-within {
+  background: var(--color-card);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+.vehicle-search input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  font: inherit;
   font-size: 16px;
   color: var(--color-text);
-  margin: 0;
-  line-height: 1.6;
+  background: transparent;
+  border: 0;
+  outline: none;
 }
 
-.flip-notice-body a {
-  color: var(--color-text);
+.vehicle-search input::placeholder {
+  color: var(--color-text-hint);
+}
+
+.vehicle-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.vehicle-search button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.vehicle-search button:is(:hover, :focus-visible) {
+  color: var(--color-accent);
+}
+
+/* A search can be one long word. */
+.search-advice .step-heading,
+.vehicle-check .step-heading {
+  overflow-wrap: anywhere;
+}
+
+.vehicle-check .listed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.listed svg {
+  color: var(--color-accent);
+}
+
+/* One card per harness, with the cars listed under it. */
+.harness-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin: 24px auto 18px;
+}
+
+.harness-cards:has(.vehicle-more[aria-expanded="true"]) {
+  align-items: start;
+}
+
+.harness-card {
+  padding: 20px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-option);
+}
+
+.harness-card:only-child {
+  width: min(100%, 400px);
+  margin: auto;
+}
+
+.harness-card.preferred {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.harness-card p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.harness-card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+
+.other-plug {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.other-plug h3 {
+  white-space: nowrap;
+}
+
+.other-plug-picture {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-block: -10px;
+}
+
+.other-plug-picture .housing {
+  width: 84px;
+  min-width: 0;
+  height: auto;
+}
+
+/* A plug that comes in two colors shows both, a little smaller. */
+.other-plug-picture .housing:not(:only-child) {
+  width: 63px;
+}
+
+.vehicle-list {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.vehicle-list a {
+  display: grid;
+  grid-template-columns: 8ch 1fr;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.vehicle-list a:hover {
+  color: var(--color-accent);
+}
+
+.vehicle-list span:first-child {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vehicle-list span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+}
+
+/* Outside a card, a list is centered and a long one takes two columns. */
+.vehicle-check > .vehicle-list,
+.wiring-details .vehicle-list {
+  max-width: 370px;
+  margin-inline: auto;
+}
+
+@media (min-width: 641px) {
+  .vehicle-check > .vehicle-list:has(:nth-child(5)),
+  .wiring-details .vehicle-list:has(:nth-child(5)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    max-width: 640px;
+  }
+}
+
+.vehicle-more {
+  margin-bottom: -8px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.vehicle-more:hover {
+  text-decoration: underline;
+}
+
+.list-date,
+.wiring-details .list-date {
+  margin: 12px auto;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.vehicle-check .wiring-details {
+  margin: 0;
+}
+
+.market-note {
+  max-width: 560px;
+  margin: 14px auto;
+  padding: 12px;
+  font-size: 15px;
+  text-align: center;
+  text-wrap: balance;
+  background: var(--color-accent-light);
+  border-radius: var(--radius-button);
+}
+
+.market-note a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* The source of a market note is a small icon with a larger touch target. */
+.market-source {
+  display: inline-block;
+  position: relative;
+  vertical-align: .23em;
+  border-radius: 3px;
+}
+
+.market-source::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.market-source:is(:hover, :focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* The next thing to do when a search doesn't agree with the answers. */
+.search-action {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  text-wrap: balance;
+  color: white;
+  background: var(--color-accent);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.picked-plug {
+  margin-top: 28px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .vehicle-search {
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-left: 12px;
+  }
+
+  .harness-cards {
+    gap: 12px;
+    margin-block: 16px;
+  }
+
+  .harness-card {
+    padding: 14px;
+  }
+
+  .harness-card h3 {
+    font-size: 22px;
+  }
+
+  .vehicle-list {
+    margin-top: 10px;
+  }
+
+  .vehicle-list a {
+    grid-template-columns: 7.5ch minmax(0, 1fr);
+    gap: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* === Pin swap === */
+.swap-link,
+.swap-guide a {
+  color: var(--color-accent);
   font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
+}
+
+.swap-link {
+  white-space: nowrap;
+}
+
+.swap-guide {
+  max-width: 560px;
+  margin: 18px auto 10px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-option);
+}
+
+.swap-guide h3 {
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.swap-guide p:first-of-type {
+  margin-bottom: 14px;
+  text-wrap: pretty;
+}
+
+.swap-guide video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 854 / 480;
+  border-radius: var(--radius-button);
+  background: #111827;
+}
+
+@media (max-width: 640px) {
+  .swap-guide {
+    padding: 14px;
+    font-size: 14px;
+  }
 }
 
 /* === Result card === */
@@ -712,39 +2110,28 @@
   text-align: center;
 }
 
-.result-card .connector-diagram {
+.result-card .view-switch {
+  width: fit-content;
   max-width: 100%;
-  width: 100%;
-  margin: 0 auto 20px;
+  margin: 0 auto 10px;
 }
 
-.result-details {
-  text-align: center;
+.result-card .plug-viewer {
+  width: min(100%, 480px);
 }
 
-.result-notices {
-  background: var(--color-accent-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-option);
-  padding: 20px 24px 20px 44px;
-  margin-bottom: 24px;
-  list-style: disc;
+.result-card .wire-stage,
+.result-card .diagram-pair {
+  margin-bottom: 14px;
 }
 
-.result-notices li {
-  font-size: 16px;
-  color: var(--color-text);
-  line-height: 1.6;
+.result-card .diagram-pair {
+  padding-inline: 0;
+  padding-bottom: 0;
 }
 
-.result-notices li + li {
-  margin-top: 8px;
-}
-
-.result-notices a {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.result-card .wire-key {
+  margin: 12px auto;
 }
 
 .result-note {
@@ -756,13 +2143,20 @@
   margin: 0 0 12px;
 }
 
-/* === Result actions === */
-.result-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
+@media (max-width: 640px) {
+  .result-card .view-switch {
+    width: 100%;
+  }
 }
 
+@media (max-width: 480px) {
+  .result-card .wire-key {
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+/* === Result actions === */
 .result-buy-link {
   display: inline-flex;
   align-items: center;
@@ -773,6 +2167,7 @@
   border-radius: var(--radius-button);
   font-weight: 500;
   font-size: 16px;
+  text-wrap: balance;
   transition: opacity 150ms ease;
 }
 
@@ -790,13 +2185,9 @@
   text-align: center;
 }
 
-.result-cta .referral-tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-hint);
-  margin-bottom: -6px;
+/* Purchase links come first, or last when the answer is “Not sure” or may need a pin swap. */
+.step-content > .result-cta:not(:last-child) {
+  margin-bottom: 20px;
 }
 
 .result-cta .result-buy-link {
@@ -808,28 +2199,48 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--color-text-muted);
+  text-wrap: balance;
 }
 
-.result-cta .referral-mission {
-  background: var(--color-accent-light);
-  color: var(--color-text);
-  font-weight: 500;
-  padding: 12px 16px;
-  border-radius: var(--radius-option);
-}
-
-.result-cta a:not(.result-buy-link) {
-  color: var(--color-accent);
-  text-underline-offset: 2px;
+.result-cta .referral-tag {
+  margin-bottom: -6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .result-cta .referral-disclosure {
   font-size: 13px;
-  color: var(--color-text-hint);
+  margin-top: -4px;
 }
 
-.result-cta .result-restart {
-  margin-top: 4px;
+.purchase-alternatives {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.purchase-alternatives a {
+  white-space: nowrap;
+}
+
+.result-pdf,
+.purchase-alternatives a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+.result-pdf:hover,
+.purchase-alternatives a:hover {
+  text-decoration: underline;
 }
 
 .result-restart {
@@ -851,31 +2262,51 @@
 
 /* === Responsive === */
 @media (max-width: 640px) {
+  .step-heading {
+    font-size: 23px;
+  }
+
+  .step-subtitle,
+  .step-hint {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .selection-grid {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
   .selection-grid.cols-3,
   .selection-grid.cols-2 {
     grid-template-columns: 1fr;
   }
 
-  .connector-grid {
-    grid-template-columns: 1fr;
+  .selection-card {
+    min-height: 78px;
+    padding: 14px 10px;
+    gap: 2px;
+  }
+
+  .selection-card-label {
+    font-size: 17px;
   }
 
   .connector-option {
     padding: 16px 12px;
   }
 
+  .nav-back {
+    padding-inline: 4px;
+  }
+
+  .nav-next {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+
   .result-card {
     padding: 16px 8px;
-  }
-
-  .color-selector {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .result-actions {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .result-buy-link {
@@ -884,7 +2315,7 @@
   }
 
   .result-restart {
-    text-align: center;
+    padding-inline: 16px;
   }
 }
 

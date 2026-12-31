@@ -1,42 +1,49 @@
-import connectorData from '../../data/connector-groups.json';
-import type { State } from './types';
+import connectorData from '../../data/connector-groups.json' with { type: 'json' };
+import type { ConnectorColor, State } from './types';
 
-export function resolveHarness(state: State) {
-  const group = connectorData.groups.find((g) => g.id === state.selections.connectorGroup);
-  if (!group) return null;
+type Answers = Pick<State, 'selections'>;
+type Group = typeof connectorData.groups[0];
 
-  const baseLetter = state.selections.connectorLetter;
+// A group's plugs in a color, or in all of them. A red plug is the black one in another color.
+export function housingsFor(group: Group, color: ConnectorColor) {
+  return group.colors.filter((c) => !color || color === 'other' || c === color)
+    .map((c) => c === 'red' ? 'compact-red' : group.housing);
+}
 
-  if (!group.hdaDependent) {
-    if (baseLetter) {
-      return group.connectors.find((c) => c.letter === baseLetter) || group.connectors[0];
-    }
-    return group.connectors.find((c) => c.exists) || group.connectors[0];
-  }
+// Red plugs have only been found on cars listed under A.
+export const comesInRed = (letter: string) => letter === 'A';
 
-  const isHDA2 = state.selections.hdaLevel === 'HDA2';
-  if (!isHDA2) {
-    if (baseLetter) {
-      return group.connectors.find((c) => c.letter === baseLetter) || group.connectors[0];
-    }
-    return group.connectors.find((c) => c.hda2 === false) || group.connectors[0];
-  }
+// The wire patterns to choose from. HDA2 variants share their base pattern.
+export function wiringOptions(group: Group, housing: string | null) {
+  return group.connectors.filter((c) => !c.hda2 && (housing !== 'compact-red' || comesInRed(c.letter)));
+}
 
-  // HDA2 selected: find the HDA2 variant paired with the selected base letter
-  if (baseLetter) {
-    const baseIndex = group.connectors.findIndex((c) => c.letter === baseLetter);
-    if (baseIndex >= 0) {
-      // HDA2 variant is the next connector, or one that has substituteFor === baseLetter
-      const paired = group.connectors.find((c) =>
-        c.hda2 === true && c.substituteFor === baseLetter
-      );
-      if (paired) return paired;
-      // Adjacent pair: the connector right after the base
-      const next = group.connectors[baseIndex + 1];
-      if (next && next.hda2 === true) return next;
-    }
-  }
+// The matched wire pattern and, where the HDA level matters, its HDA2 counterpart.
+export function getHarnessOptions({ selections }: Answers) {
+  const { connectorGroup, connectorHousing, connectorColor, connectorLetter } = selections;
+  const group = connectorData.groups.find((g) => g.id === connectorGroup);
+  if (!group || !connectorColor || !connectorHousing) return null;
+  if (!housingsFor(group, connectorColor).includes(connectorHousing)) return null;
 
-  // Fallback: first HDA2 connector in group
-  return group.connectors.find((c) => c.hda2 === true) || group.connectors[0];
+  const base = wiringOptions(group, connectorHousing).find((c) => c.letter === connectorLetter);
+  if (!base) return null;
+
+  // A housing can hold several wire patterns, so the pairing is by letter.
+  const hda2 = group.connectors.find((c) => c.hda2 && c.pairedWith === base.letter);
+  // Sharing a housing doesn't establish that the base adapter can be converted.
+  const canSwap = !!hda2 && 'canSwapPairs' in hda2 && hda2.canSwapPairs === true
+    && (hda2.exists || hda2.substituteFor === base.letter);
+  return { group, housing: connectorHousing, base, hda2, canSwap };
+}
+
+// The harness for a definite HDA answer. “Not sure” returns null and is compared separately.
+export function resolveHarness(answers: Answers) {
+  const options = getHarnessOptions(answers);
+  if (!options) return null;
+  const { hdaLevel } = answers.selections;
+  if (!options.group.hdaDependent || hdaLevel === 'non-HDA2') return options.base;
+  if (hdaLevel !== 'HDA2') return null;
+  // No HDA2 car is listed with this wire pattern. The base adapter still fits.
+  if (!options.hda2) return options.base;
+  return options.hda2.exists || options.canSwap ? options.hda2 : null;
 }
